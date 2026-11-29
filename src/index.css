@@ -706,6 +706,10 @@ kbd {
     gap: 12px;
   }
 
+  .keyboard-help {
+    display: none;
+  }
+
   .filter.search-field,
   .filter input[type="search"] {
     width: 100%;
