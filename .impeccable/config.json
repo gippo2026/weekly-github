@@ -1,0 +1,18 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-11-29T14:49:23.686Z",
+        "reason": "Warm Paper #f3f0e8 is the documented, intentional ground in DESIGN.md"
+      }
+    ]
+  }
+}

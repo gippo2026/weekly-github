@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T13:42:46Z",
+  "title": "Design System: Weekly Repos",
+  "extensions": {
+    "colorMeta": {
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f3f0e8",
+        "tonalRamp": ["#12110f", "#2f2e2a", "#4f4d48", "#74716b", "#9b9891", "#c0bdb8", "#e0ded9", "#f3f2ed"]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#ede9df",
+        "tonalRamp": ["#13110f", "#2f2e29", "#4f4d47", "#757169", "#9b9890", "#c0bdb6", "#e0ded8", "#f4f2ec"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16181b",
+        "tonalRamp": ["#111213", "#2d2e30", "#4b4d50", "#6f7275", "#96989c", "#bcbec1", "#dcdee1", "#f0f2f4"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5f646c",
+        "tonalRamp": ["#101214", "#2b2e32", "#4a4d53", "#6d7279", "#9499a0", "#babec5", "#dbdee4", "#eff2f7"]
+      },
+      "signal-vermillion": {
+        "role": "primary",
+        "displayName": "Signal Vermillion",
+        "canonical": "#b93c22",
+        "tonalRamp": ["#2a0100", "#551306", "#842b19", "#ba472f", "#e47259", "#ffa08a", "#ffc7b4", "#ffdecd"]
+      },
+      "accent-deep": {
+        "role": "primary",
+        "displayName": "Accent Deep",
+        "canonical": "#8e2e1a",
+        "tonalRamp": ["#260502", "#4e1b11", "#7b3526", "#ae523e", "#d77b67", "#f6a795", "#ffccbc", "#ffe2d4"]
+      },
+      "gain-green": {
+        "role": "secondary",
+        "displayName": "Gain Green",
+        "canonical": "#2f6b5f",
+        "tonalRamp": ["#031612", "#15342e", "#2c564d", "#477e72", "#70a598", "#9dc8be", "#c4e7de", "#dbfaf2"]
+      },
+      "gain-deep": {
+        "role": "secondary",
+        "displayName": "Gain Deep",
+        "canonical": "#24544b",
+        "tonalRamp": ["#051512", "#1a332e", "#33554e", "#507c72", "#78a399", "#a3c7be", "#c8e6de", "#dff8f2"]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d8d3c7",
+        "tonalRamp": ["#13110e", "#302e28", "#504d45", "#757167", "#9c988e", "#c1bdb5", "#e1ded7", "#f4f2eb"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Board and About headings: Archivo 700, 1.75rem/1.5, -0.02em."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Repository names in the table: Archivo 600, 1rem/1.5, -0.01em; the wordmark is the same size at 700."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "About page section headings: Archivo 400, 1.125rem/1.5."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Table cells and state copy: Archivo 400, 0.875rem/1.5; About prose 1rem/1.65 capped at 68ch."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Navigation, week key, sort, filter, copy actions and skip link: Archivo 500, 0.8125rem/1.5."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sticky table header: Archivo 600, 0.75rem/1.5, 0.08em uppercase; chips, detail toggles, detail terms, mobile language, colophon and footer at 400 with no tracking."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "150ms ease-out",
+        "purpose": "The only authored motion: nav colour and border, sort-segment background/colour/border, detail-toggle colour/border, copy-button border/colour, skip-link slide, and retry-button fill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "prefers-reduced-motion override applied to every transition and animation duration."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sort Segmented Control",
+      "kind": "button",
+      "refersTo": "sort-button",
+      "description": "Three quiet sort segments; the pressed one inverts to Signal Vermillion with Warm Paper text at 4.94:1.",
+      "html": "<div class=\"ds-sort\" role=\"group\" aria-label=\"Sort repositories\"><button class=\"ds-sort-btn\" type=\"button\" aria-pressed=\"true\">Weekly gain</button><button class=\"ds-sort-btn\" type=\"button\">Total stars</button><button class=\"ds-sort-btn\" type=\"button\">Forks</button></div>",
+      "css": ".ds-sort { display: flex; gap: 4px; } .ds-sort-btn { padding: 7px 12px; border: 1px solid transparent; border-radius: 2px; background: transparent; color: var(--ink-muted); font: 500 0.8125rem/1.5 Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out; } .ds-sort-btn:hover { background: var(--panel); color: var(--ink); } .ds-sort-btn[aria-pressed=\"true\"] { background: var(--accent); border-color: var(--accent); color: var(--paper); } .ds-sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Toolbar Controls",
+      "kind": "input",
+      "refersTo": "week-select",
+      "description": "Edition select, language select and search input: all 34px tall with a 1px rule border, 2px radius and text-sm; the search placeholder is an example, not an instruction.",
+      "html": "<div class=\"ds-toolbar-filters\"><label class=\"ds-filter\">Edition <select class=\"ds-control\"><option>2026-W48</option></select></label><label class=\"ds-filter\">Language <select class=\"ds-control\"><option>All languages</option><option>TypeScript</option></select></label><label class=\"ds-filter ds-search\">Search <input class=\"ds-control\" type=\"search\" placeholder=\"e.g. chrome-devtools\" /></label></div>",
+      "css": ".ds-toolbar-filters { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; } .ds-filter { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-muted); font: 400 0.8125rem/1.5 Archivo, system-ui, sans-serif; } .ds-control { min-height: 34px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); color: var(--ink); font: 400 0.8125rem/1.5 Archivo, system-ui, sans-serif; } select.ds-control { cursor: pointer; } input.ds-control { width: 190px; } .ds-control:hover { border-color: var(--ink-muted); } input.ds-control::placeholder { color: var(--ink-muted); } .ds-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } @media (max-width: 720px) { .ds-toolbar-filters { width: 100%; gap: 12px; } .ds-search, input.ds-control { width: 100%; } }"
+    },
+    {
+      "name": "Board Table & Row",
+      "kind": "custom",
+      "description": "The scoreboard: a paper-backed header sticky at 68px at every width, one row of rank, name and text detail toggle, chip, counts and gain, with no mobile overflow override.",
+      "html": "<div class=\"ds-board-wrap\"><table class=\"ds-board\"><caption class=\"ds-caption\">Top GitHub repositories for 2026-W48, ranked by stars gained</caption><thead><tr><th scope=\"col\">Rank</th><th scope=\"col\">Repository</th><th scope=\"col\" class=\"ds-num\">Stars</th><th scope=\"col\" class=\"ds-num\">Forks</th><th scope=\"col\" class=\"ds-num\">Gained this week</th></tr></thead><tbody><tr><td class=\"ds-rank\">1</td><td><a class=\"ds-repo\" href=\"https://github.com/owner/name\">owner / name</a><button class=\"ds-detail-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"ds-detail-1\">Details</button></td><td class=\"ds-num\">12.4k</td><td class=\"ds-num\">980</td><td class=\"ds-num\">+1,204</td></tr></tbody></table></div>",
+      "css": ".ds-board-wrap { width: 100%; } .ds-board { width: 100%; border-collapse: collapse; color: var(--ink); font: 400 0.875rem/1.5 Archivo, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-caption { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ds-board th { position: sticky; top: 68px; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--ink-muted); padding: 10px 8px; text-align: start; color: var(--ink-muted); font: 600 0.75rem/1.5 Archivo, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; } .ds-board td { padding: 13px 8px; border-bottom: 1px solid var(--rule); vertical-align: middle; } .ds-board tbody tr:last-child td { border-bottom: 0; } .ds-board .ds-num { text-align: end; font-weight: 500; } .ds-rank { width: 48px; color: var(--ink-muted); font-weight: 600; } .ds-repo { color: var(--ink); font: 600 1rem/1.5 Archivo, system-ui, sans-serif; letter-spacing: -0.01em; text-decoration: none; } .ds-repo:hover { text-decoration: underline; text-decoration-color: var(--accent); } .ds-detail-toggle { display: inline-block; margin-inline-start: 10px; padding: 2px 6px; border: 1px solid var(--rule); border-radius: 2px; background: transparent; color: var(--ink-muted); font: 400 0.75rem/1.5 Archivo, system-ui, sans-serif; cursor: pointer; transition: color 150ms ease-out, border-color 150ms ease-out; } .ds-detail-toggle:hover, .ds-detail-toggle[aria-expanded=\"true\"] { color: var(--accent); border-color: var(--accent); } .ds-detail-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-board tbody tr:hover td { background: var(--panel); } .ds-repo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Language Chips",
+      "kind": "chip",
+      "refersTo": "language-chip",
+      "description": "Always-labelled language tags with a 1px currentColor border; colour comes from --chip-* aliases of the existing palette: TypeScript gain, Python accent, Go ink, Ruby accent-deep, Shell gain-deep, Objective-C muted ink, other languages muted ink.",
+      "html": "<span class=\"ds-chip\" style=\"color: var(--chip-typescript)\">TypeScript</span> <span class=\"ds-chip\" style=\"color: var(--chip-python)\">Python</span> <span class=\"ds-chip\" style=\"color: var(--chip-go)\">Go</span>",
+      "css": ".ds-chip { display: inline-block; max-width: 130px; padding: 3px 8px; border: 1px solid currentColor; border-radius: 2px; font: 400 0.75rem/1.5 Archivo, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }"
+    },
+    {
+      "name": "Gain Bar",
+      "kind": "custom",
+      "description": "The primary signal: a green value beside a proportional eight-pixel track.",
+      "html": "<div class=\"ds-gain\"><span class=\"ds-gain-value\">+1,204</span><span class=\"ds-gain-track\" aria-hidden=\"true\"><span class=\"ds-gain-fill\" style=\"width: 72%\"></span></span></div>",
+      "css": ".ds-gain { display: flex; align-items: center; justify-content: flex-end; gap: 12px; } .ds-gain-value { min-width: 56px; color: var(--gain); font: 700 0.875rem/1.5 Archivo, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-gain-track { display: block; width: 88px; height: 6px; background: var(--panel); border-radius: 1px; overflow: hidden; } .ds-gain-fill { display: block; height: 100%; background: var(--gain); } @media (max-width: 720px) { .ds-gain { gap: 8px; } .ds-gain-track { width: 56px; } }"
+    },
+    {
+      "name": "Inline Detail Row",
+      "kind": "custom",
+      "refersTo": "detail-row",
+      "description": "A bordered text toggle with aria-expanded/aria-controls opens a Panel-washed row holding description, a definition list and a GitHub link — no modal and no glyph icon.",
+      "html": "<table class=\"ds-detail-board\"><tbody><tr><td>1</td><td><a href=\"https://github.com/owner/name\">owner / name</a><button class=\"ds-detail-toggle\" type=\"button\" aria-expanded=\"true\" aria-controls=\"ds-detail-body\">Hide details</button></td></tr><tr class=\"ds-detail-row\"><td colspan=\"2\" id=\"ds-detail-body\"><div class=\"ds-detail-grid\"><p class=\"ds-detail-description\">A short description of the repository.</p><dl class=\"ds-detail-stats\"><div><dt>Rank</dt><dd>1</dd></div><div><dt>Stars</dt><dd>12.4k</dd></div><div><dt>Gained this week</dt><dd>+1,204</dd></div></dl><a class=\"ds-detail-link\" href=\"https://github.com/owner/name\">Open owner/name on GitHub</a></div></td></tr></tbody></table>",
+      "css": ".ds-detail-board { width: 100%; border-collapse: collapse; color: var(--ink); font: 400 0.875rem/1.5 Archivo, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-detail-board td { padding: 13px 8px; border-bottom: 1px solid var(--rule); } .ds-detail-toggle { display: inline-block; margin-inline-start: 10px; padding: 2px 6px; border: 1px solid var(--rule); border-radius: 2px; background: transparent; color: var(--ink-muted); font: 400 0.75rem/1.5 Archivo, system-ui, sans-serif; cursor: pointer; transition: color 150ms ease-out, border-color 150ms ease-out; } .ds-detail-toggle:hover, .ds-detail-toggle[aria-expanded=\"true\"] { color: var(--accent); border-color: var(--accent); } .ds-detail-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-detail-row td { background: var(--panel); padding-block: 16px; } .ds-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: start; } .ds-detail-description { margin: 0; max-width: 68ch; color: var(--ink-muted); font: 400 0.875rem/1.5 Archivo, system-ui, sans-serif; } .ds-detail-stats { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0; grid-column: 1 / -1; } .ds-detail-stats div { display: flex; align-items: baseline; gap: 6px; } .ds-detail-stats dt { color: var(--ink-muted); font: 400 0.75rem/1.5 Archivo, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; } .ds-detail-stats dd { margin: 0; font: 600 0.875rem/1.5 Archivo, system-ui, sans-serif; } .ds-detail-link { grid-column: 1 / -1; font: 600 0.8125rem/1.5 Archivo, system-ui, sans-serif; } .ds-detail-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } @media (max-width: 720px) { .ds-detail-grid { grid-template-columns: minmax(0, 1fr); } }"
+    },
+    {
+      "name": "Copy Actions & Status",
+      "kind": "button",
+      "refersTo": "board-action-button",
+      "description": "Copy Markdown / Copy CSV buttons write to the clipboard and report through one stable role=status region; failure names the manual fallback.",
+      "html": "<div class=\"ds-copy\"><div class=\"ds-copy-actions\"><button class=\"ds-copy-btn\" type=\"button\">Copy Markdown</button><button class=\"ds-copy-btn\" type=\"button\">Copy CSV</button></div><div class=\"ds-copy-status\" role=\"status\" aria-live=\"polite\">Clipboard unavailable. Select the table to copy manually.</div></div>",
+      "css": ".ds-copy-actions { display: flex; gap: 8px; padding-block: 16px; } .ds-copy-btn { padding: 7px 12px; border: 1px solid var(--rule); border-radius: 2px; background: transparent; color: var(--ink); font: 500 0.8125rem/1.5 Archivo, system-ui, sans-serif; cursor: pointer; transition: border-color 150ms ease-out, color 150ms ease-out; } .ds-copy-btn:hover { border-color: var(--accent); color: var(--accent); } .ds-copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-copy-status { color: var(--ink); font: 400 0.875rem/1.5 Archivo, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Two quiet links whose underline warms to vermillion on hover or active route; links to the board pass explicit default search.",
+      "html": "<nav class=\"ds-nav-group\" aria-label=\"Main navigation\"><a class=\"ds-nav is-active\" href=\"/\">Board</a><a class=\"ds-nav\" href=\"/about\">About</a></nav>",
+      "css": ".ds-nav-group { display: flex; gap: 20px; } .ds-nav { color: var(--ink-muted); font: 500 0.8125rem/1.5 Archivo, system-ui, sans-serif; text-decoration: none; padding-block: 4px; border-bottom: 2px solid transparent; transition: color 150ms ease-out, border-color 150ms ease-out; } .ds-nav:hover, .ds-nav.is-active { color: var(--ink); border-color: var(--accent); } .ds-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } @media (max-width: 720px) { .ds-nav-group { gap: 14px; } }"
+    },
+    {
+      "name": "Retry Button",
+      "kind": "button",
+      "refersTo": "retry-button",
+      "description": "The only action button in the error state; a vermillion outline that inverts on hover.",
+      "html": "<button class=\"ds-retry\" type=\"button\">Try again</button>",
+      "css": ".ds-retry { padding: 8px 16px; border: 1px solid var(--accent); border-radius: 2px; background: transparent; color: var(--accent); font: 600 0.8125rem/1.5 Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-retry:hover { background: var(--accent); color: var(--paper); } .ds-retry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Skip Link",
+      "kind": "button",
+      "refersTo": "skip-link",
+      "description": "Vermillion focus-only link that slides into the masthead area from above.",
+      "html": "<a class=\"ds-skip\" href=\"#main\">Skip to content</a>",
+      "css": ".ds-skip { position: absolute; inset-inline-start: 24px; inset-block-start: -80px; z-index: 20; padding: 10px 16px; background: var(--accent); color: var(--paper); font: 600 0.8125rem/1.5 Archivo, system-ui, sans-serif; text-decoration: none; transition: inset-block-start 150ms ease-out; } .ds-skip:focus-visible { inset-block-start: 10px; outline: 2px solid var(--accent); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Weekly Scoreboard",
+    "overview": "Weekly Repos is a scoreboard, not a publication cover. Each visit opens a dated board where rank, repository, language, total stars, forks and weekly star gain sit in one ruled table; the gain bar is the loudest mark on the page. The voice is calm, precise and category-fluent — a results sheet developers can trust, not a campaign.\n\nWarm Paper holds the field and Ink carries the type. Depth is flat: one hairline rule and one tonal Panel step do all the structural work, and nothing casts or lifts. Components are familiar, dense and quiet until hover — a sort segment fills with vermillion when selected, a row washes to Panel, a language chip wears its label in its own ink. Archivo is the only family, on a fixed rem scale with tabular numerals, so the board reads as comparable data rather than composed type.\n\nMotion is limited to 150ms state transitions; there is no entrance choreography, no second display face, and no ornament that delays the scan. The page refuses the editorial cover, the uniform card grid, the metric-hero template and decorative page-load animation. Sort, language, search and edition live in the URL so a view can be shared; details open inline under a row, and copy actions report through one stable status region.",
+    "keyCharacteristics": [
+      "Dated board with a sticky masthead, a sort/filter toolbar and a ruled data table",
+      "Weekly gain as the primary signal, set as a green value plus a proportional bar",
+      "One self-hosted Archivo family on a fixed rem scale, with tabular numerals throughout",
+      "Flat tonal depth: 1px rules and a single Panel step, no shadows",
+      "Vermillion and gain, each with one deep chip tone, reserved for time, gain and interactive signal",
+      "Language chips always carry their label, with a 1px border in currentColor",
+      "Validated URL state for sort, language, search and edition, written with replace: true",
+      "Inline detail rows with bordered text toggles, no modal and no glyph icon",
+      "Copy Markdown / CSV actions with one stable role=status announcement region"
+    ],
+    "rules": [
+      {
+        "name": "The Accent Signal Rule",
+        "body": "Signal Vermillion marks the current week, the selected sort segment and interactive state. Accent Deep is its chip-only companion. Neither fills a data region, and neither shares an element with a gain tone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gain Green Rule",
+        "body": "Gain Green carries the weekly gain value and bar plus the TypeScript chip; Gain Deep carries the Shell chip. Nothing else wears green, and no count that is not this week's gain is green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Every boundary is a single 1px rule; Hairline is the default and the only heavier line is the 1px Muted Ink rule under the table header. Language chips draw that 1px rule in currentColor so the border matches the label. No border boxes, no double rules.",
+        "section": "colors"
+      },
+      {
+        "name": "The Language Chip Rule",
+        "body": "A chip is never a swatch: the language name is always present as text, and its colour is confined to that label and its matching 1px border. Colours come from --chip-* aliases of the existing palette: TypeScript→Gain Green, Python→Signal Vermillion, Go→Ink, Ruby→Accent Deep, Shell→Gain Deep, Objective-C→Muted Ink; any other language falls back to Muted Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo is the only face, self-hosted in latin and latin-ext variable files, with `font-synthesis: none`. No second display face, no synthesized weight, no fluid clamp scale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every numeric column and date metadata uses `font-variant-numeric: tabular-nums`. Counts compress to one decimal with a `k` suffix at 1,000 and above; ranks and gains stay comparable down the column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "A row is a rule and some type; a control is a border and a label. Nothing lifts off the paper, at rest or on hover.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two-Radius Rule",
+        "body": "Only 1px and 2px radii exist. If a surface needs a larger corner, it is the wrong surface for this system.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Shareable Board Rule",
+        "body": "Sort, language, search and edition are validated URL params written with replace: true; links to the board pass explicit defaults.",
+        "section": "layout"
+      },
+      {
+        "name": "The Inline Detail Rule",
+        "body": "Details open in a panel row under the repo from a bordered text toggle with aria-expanded and aria-controls; no modal and no glyph icon.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep weekly gain in Gain Green and set every numeric column and date range in tabular numerals.",
+      "Do build structure from 1px rules and the single Panel tonal step.",
+      "Do keep the masthead and table header paper-backed and sticky at 68px at every width, so the header sits directly under the masthead on mobile.",
+      "Do keep interaction quiet until hover: rows wash to Panel, sort segments wash to Panel and invert to Signal Vermillion when selected, nav underlines warm to vermillion.",
+      "Do pair every language chip with its visible label and a 1px currentColor border.",
+      "Do keep all state transitions at 150ms ease-out and reduce them to 0.01ms under prefers-reduced-motion.",
+      "Do keep the table caption, announced rank numerals and keyboard access to every control."
+    ],
+    "donts": [
+      "Don't add a shadow, lift, card, pill or second display face; depth is ruled and tonal.",
+      "Don't build an editorial cover, a uniform card grid, a metric hero or page-load choreography.",
+      "Don't encode language in colour alone; the chip's text label is always present.",
+      "Don't invent rank-movement glyphs or arrows; the board shows rank as a number.",
+      "Don't use custom scrollbars, gradient text, a third hue, or synthesized font weights; Accent Deep and Gain Deep are tonal variants of the two signals.",
+      "Don't spend vermillion on data regions; it marks the current week, the selected control and interactive state only."
+    ]
+  }
+}
