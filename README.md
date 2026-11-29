@@ -1,70 +1,226 @@
-# Weekly Repos
+<div align="center">
 
-A leaderboard of the top GitHub repositories trending in the current week. A new edition is published automatically at **00:00 UTC every Monday**, and past editions are archived.
+# weekly<span style="color:#b93c22">/repos</span>
 
-## Stack
+**A weekly leaderboard of the GitHub repositories gaining the most stars — rotated automatically, archived forever, built to scan in seconds.**
 
-- **Frontend:** Vite+ (`vp`), React, TypeScript, TanStack Router, TanStack Query
-- **Backend:** NestJS, Cheerio, `@nestjs/cache-manager`, `@nestjs/schedule`, `@nestjs/throttler`, Neon Postgres (`@neondatabase/serverless`)
-- **Data:** <https://github.com/trending?since=weekly>
+[![Vite+](https://img.shields.io/badge/Vite%2B-1.8-646CFF?logo=vite)](https://viteplus.dev/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![NestJS](https://img.shields.io/badge/NestJS-12-E0234E?logo=nestjs)](https://nestjs.com/)
+[![Neon](https://img.shields.io/badge/Neon-Postgres%20%2B%20Storage%20%2B%20AI-00E599?logo=neon)](https://neon.com/)
+[![Weekly rotation](https://img.shields.io/badge/rotation-Monday%2000%3A00%20UTC-b93c22)](https://github.com/trending?since=weekly)
 
-## Features
+</div>
 
-- Ranked board with weekly star-gain bars, total stars, forks, and language chips
-- Sort by weekly gain, total stars, or forks; filter by language; instant search
-- Shareable view state — sort, language, search, and edition live in the URL
-- Week picker over archived editions
-- Copy the visible board as Markdown or CSV
-- Inline repository details without leaving the board
+<p align="center">
+  <img src="docs/screenshots/desktop.jpeg" alt="Weekly Repos leaderboard on desktop" width="900">
+</p>
 
-## Run locally
+The board reads GitHub Trending's weekly list, stores each edition in Neon Postgres, and keeps a JSON copy in Neon Object Storage. You get a ranked table with star-gain bars, instant sort and search, shareable URL state, archived editions, and copy-out to Markdown or CSV. A new edition appears at **Monday 00:00 UTC** without a deploy.
 
-You need two terminals.
+## Contents
+
+- [What it does](#what-it-does)
+- [Screenshots](#screenshots)
+- [Quick start](#quick-start)
+- [Using the board](#using-the-board)
+- [Architecture](#architecture)
+- [Configuration](#configuration)
+- [API](#api)
+- [Validation](#validation)
+- [Deployment](#deployment)
+- [Design system](#design-system)
+- [Troubleshooting](#troubleshooting)
+- [Project layout](#project-layout)
+
+## What it does
+
+| Capability      | What you get                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| Weekly rotation | A new ISO-week edition every Monday at 00:00 UTC; an open tab picks it up without a reload.     |
+| Ranked board    | Rank, repository, language, total stars, forks, and stars gained this week.                     |
+| Fast scanning   | Gain bars scaled to the leader, tabular numerals, and a dense flat table.                       |
+| Instant control | Sort by weekly gain, total stars, or forks; filter by language; search by name or description.  |
+| Shareable state | Sort, language, search text, and edition live in the URL.                                       |
+| Archive         | Pick any stored edition from the Edition selector.                                              |
+| Copy-out        | Copy the filtered view or the full edition as Markdown or CSV, with scope and counts announced. |
+| Inline detail   | Expand a row for the full description and stats — no modal, no lost context.                    |
+| AI briefing     | An optional two-sentence summary of the real board data through the Neon AI Gateway.            |
+
+> The archive contains editions captured from the moment the app is deployed. GitHub Trending does not expose historical rankings, so earlier weeks cannot be backfilled.
+
+## Screenshots
+
+### Desktop leaderboard
+
+<p align="center">
+  <img src="docs/screenshots/desktop.jpeg" alt="Desktop leaderboard with sort, filters, and gain bars" width="900">
+</p>
+
+### Inline repository detail
+
+<p align="center">
+  <img src="docs/screenshots/details.jpeg" alt="An expanded repository row showing details inline" width="900">
+</p>
+
+### Mobile
+
+<p align="center">
+  <img src="docs/screenshots/mobile.jpeg" alt="Mobile leaderboard with rank, repository, language, and weekly gain" width="390">
+</p>
+
+## Quick start
+
+You need Node.js 22.18+ (26.x recommended), npm, and a Neon account.
 
 ```bash
-# Terminal 1 — NestJS API on http://localhost:3000
-cd api && npm run start:dev
+git clone https://github.com/gippo2026/weekly-github.git
+cd weekly-github
 
-# Terminal 2 — Vite+ dev server on http://localhost:5173
+npm install
+(cd api && npm install)
+```
+
+Link the Neon project and pull the branch credentials:
+
+```bash
+npm i -g neon@latest
+neon login
+neon init -y --org-id org-orange-math-56732141 --project-id floral-wind-98464834 --branch production --services postgres,ai-gateway,object-storage
+neon deploy
+```
+
+`neon deploy` applies `neon.ts` and writes the branch variables to `.env.local`. The API loads that file on startup. You can skip Neon locally — without `DATABASE_URL`, the API falls back to JSON snapshots under `api/data/snapshots/`.
+
+Start both processes in separate terminals:
+
+```bash
+# Terminal 1 — NestJS API, http://localhost:3000
+cd api && npm run start:dev
+```
+
+```bash
+# Terminal 2 — Vite+ dev server, http://localhost:5173
 npm run dev
 ```
 
-The Vite dev server proxies `/api` to `http://localhost:3000` (see `vite.config.ts`).
+Open **http://localhost:5173**. The Vite dev server proxies `/api` to `http://localhost:3000`.
+
+## Using the board
+
+### Controls
+
+| Control                           | What it does                                                                            |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| Weekly gain / Total stars / Forks | Reorders the rows. The rank column stays GitHub's original order and is not renumbered. |
+| Edition                           | Switches to a stored week. The URL updates and focus returns to this selector.          |
+| Language                          | Filters by language. Unknown values fall back to _All languages_.                       |
+| Search                            | Matches owner, repo name, description, or language as you type.                         |
+| Details                           | Expands a row inline with the description, stats, and GitHub link.                      |
+| Copy scope                        | Chooses the filtered view or the full edition before copying.                           |
+| Copy Markdown / Copy CSV          | Copies the chosen scope; the announcement names the count and scope.                    |
+
+### Keyboard
+
+| Key           | Action                                     |
+| ------------- | ------------------------------------------ |
+| `/`           | Focus the search field                     |
+| `1`, `2`, `3` | Sort by weekly gain, total stars, or forks |
+| `Esc`         | Clear the search field and leave it        |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  GH[GitHub Trending<br/>weekly] --> API[NestJS API<br/>scrape + cache]
+  API --> DB[(Neon Postgres<br/>weekly_snapshots)]
+  API --> OBJ[(Neon Object Storage<br/>snapshots/*.json)]
+  API --> AI[Neon AI Gateway<br/>optional summary]
+  DB --> UI[React leaderboard]
+  OBJ --> UI
+  AI --> API
+```
+
+1. The API scrapes `https://github.com/trending?since=weekly` with Cheerio.
+2. Each edition is upserted into Postgres by ISO week and uploaded as a JSON object.
+3. TanStack Query caches one entry per week on the client; `keepPreviousData` keeps the board usable while another edition loads.
+4. A Monday 00:00 UTC cron captures the new edition. The first request also captures it if needed.
+5. If GitHub is unavailable, the stored snapshot is served; with no snapshot, the API returns `503`.
+
+## Configuration
+
+`neon.ts` declares the branch services. Run `neon deploy` after editing it.
+
+| Service        | Environment variables                                                             | Used for                                                                        |
+| -------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Postgres       | `DATABASE_URL`, `DATABASE_URL_UNPOOLED`                                           | Pooled queries for the app; direct connection for `CREATE TABLE IF NOT EXISTS`. |
+| Object Storage | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | JSON backup of every edition.                                                   |
+| AI Gateway     | `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                               | `GET /api/trending/:week/summary`. Requires paid AI Gateway credits.            |
+| CORS           | `CORS_ORIGIN`                                                                     | Comma-separated frontend origins. Unset allows any origin.                      |
+
+Secrets in `.env.local` and `api/.env` are git-ignored. `api/.env.example` documents the local fallback values.
 
 ## API
 
-| Route                             | Description                                            |
-| --------------------------------- | ------------------------------------------------------ |
-| `GET /api/trending`               | Current week's board (scrapes and stores it if needed) |
-| `GET /api/trending/weeks`         | Available edition keys, newest first                   |
-| `GET /api/trending/:week`         | A stored edition, e.g. `2026-W48`                      |
-| `GET /api/trending/:week/summary` | AI-generated briefing for that edition                 |
+| Route                             | Description                                      |
+| --------------------------------- | ------------------------------------------------ |
+| `GET /api/trending`               | Current edition; scrapes and stores it if needed |
+| `GET /api/trending/weeks`         | Available edition keys, newest first             |
+| `GET /api/trending/:week`         | A stored edition, e.g. `2026-W48`                |
+| `GET /api/trending/:week/summary` | AI-generated briefing from the real board data   |
 
-### Neon services
+The summary route is rate-limited and caches one result per edition. Without AI Gateway credits it returns a clear `503` instead of a partial answer.
 
-`neon.ts` declares the branch services. Run `neon deploy` to reconcile them and pull their credentials into `.env.local` at the project root. The API loads that file on startup; a production host can inject the same variables instead.
-
-| Service        | Env vars                                                                          | How the app uses it                                                                                                                            |
-| -------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Postgres       | `DATABASE_URL`, `DATABASE_URL_UNPOOLED`                                           | Editions live in a `weekly_snapshots` table. Pooled URL for app queries; direct URL for the one-time `CREATE TABLE IF NOT EXISTS`.             |
-| Object Storage | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | Every edition is also uploaded as `uploads/snapshots/<week>.json` via the Files SDK's `neon` adapter.                                          |
-| AI Gateway     | `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                               | `GET /api/trending/:week/summary` generates a two-sentence briefing from the real board data. Requires paid AI Gateway credits on the account. |
-
-Without these variables the API falls back to local JSON snapshots for development. Optional `CORS_ORIGIN` (comma-separated) scopes CORS to your frontend origin(s); otherwise any origin is allowed. Rate limiting is on by default (`@nestjs/throttler`); the `:week/summary` route is throttled harder and caches one summary per edition. Secrets in `.env.local` / `api/.env` are git-ignored. A `@Cron('0 0 * * 1', { timeZone: 'UTC' })` job captures each new edition; the current edition is also captured on first request. If GitHub is unreachable, the API serves the stored snapshot or returns `503` when none exists.
-
-## Validate
+## Validation
 
 ```bash
-npm run check          # format, lint, types (frontend + api)
+npm run check          # formatting, lint, and types
 npm exec -- vp test    # frontend unit tests
 npm run build          # production frontend build
 
 cd api
 npm run build
-npm test               # week keys, parsing, caching, snapshots
-npm run test:e2e       # e2e test
+npm test               # parsing, week keys, snapshots, caching
+npm run test:e2e       # end-to-end smoke test
 ```
 
-## Deploying
+## Deployment
 
-The dev proxy does not apply to production. Serve the built `dist/` and route `/api/*` to the NestJS app (e.g. behind a reverse proxy). Set `DATABASE_URL` (and optionally `DATABASE_URL_UNPOOLED`) so editions persist in Neon; no local disk state is required.
+The dev proxy does not apply in production. Serve the built `dist/` and route `/api/*` to the NestJS app behind a reverse proxy. Set `DATABASE_URL` so editions persist in Neon; no local disk state is required. Inject the remaining Neon variables from the same branch to enable backups and the summary endpoint.
+
+## Design system
+
+The visual system is recorded in `DESIGN.md` and the compact `.impeccable/design.json`. In short: warm paper `#f3f0e8`, ink `#16181b`, signal vermillion `#b93c22`, gain green `#2f6b5f`, one self-hosted Archivo family, fixed rem scale, 1px hairlines, flat tonal depth, tabular numerals, and no orchestrated page-load motion.
+
+## Troubleshooting
+
+| Symptom                             | Check                                                                                   |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| Board shows `503`                   | GitHub fetch failed and no snapshot exists. Check network access, then retry.           |
+| Empty board after switching edition | The language filter may not exist in that edition; it falls back to _All languages_.    |
+| AI summary unavailable              | Add AI Gateway credits in Neon Billing. Auth and model discovery already work.          |
+| Local data not persisting           | Without `DATABASE_URL`, snapshots live under `api/data/snapshots/` and are git-ignored. |
+| CORS errors in the browser          | Set `CORS_ORIGIN` to your frontend origin.                                              |
+
+## Project layout
+
+```text
+.
+├── api/                 NestJS scraper, scheduler, Neon integrations
+│   └── src/trending/    service, controller, snapshots, storage, AI summary
+├── src/                 React leaderboard (Vite+)
+│   ├── api/             TanStack Query options
+│   ├── components/      layout and UI pieces
+│   ├── hooks/           current ISO week
+│   ├── lib/             search validation, export, formatting
+│   └── pages/           board and About
+├── docs/screenshots/    images used in this README
+├── neon.ts              branch service declaration
+├── DESIGN.md            visual system
+└── PRODUCT.md           product truth
+```
+
+---
+
+[Back to top](#weeklyrepos)
