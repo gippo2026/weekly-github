@@ -67,8 +67,10 @@ The board reads GitHub Trending's weekly list, stores each edition in Neon Postg
 ### Mobile
 
 <p align="center">
-  <img src="docs/screenshots/mobile.jpeg" alt="Mobile leaderboard with rank, repository, language, and weekly gain" width="390">
+  <img src="docs/screenshots/mobile-v2.jpeg" alt="Mobile leaderboard with rank, repository, language, and weekly gain" width="390">
 </p>
+
+Keyboard hints are hidden on mobile; only touch-relevant controls remain.
 
 ## Quick start
 
@@ -121,7 +123,9 @@ Open **http://localhost:5173**. The Vite dev server proxies `/api` to `http://lo
 | Copy scope                        | Chooses the filtered view or the full edition before copying.                           |
 | Copy Markdown / Copy CSV          | Copies the chosen scope; the announcement names the count and scope.                    |
 
-### Keyboard
+### Desktop keyboard shortcuts
+
+These hints are hidden on mobile widths because touch users cannot use them.
 
 | Key           | Action                                     |
 | ------------- | ------------------------------------------ |
