@@ -1,5 +1,5 @@
 import type { TrendingRepo } from "../api/trending.ts";
-import type { SortKey } from "./search.ts";
+import { sortLabels, type SortKey } from "./search.ts";
 
 export interface ExportMeta {
   week: string;
@@ -9,12 +9,6 @@ export interface ExportMeta {
   scope: "view" | "edition";
   count: number;
 }
-
-const sortLabels: Record<SortKey, string> = {
-  gain: "stars gained this week",
-  stars: "total stars",
-  forks: "forks",
-};
 
 function description(meta?: ExportMeta): string {
   if (!meta) return "";

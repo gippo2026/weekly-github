@@ -32,18 +32,4 @@ export class ObjectStorageService {
     });
     this.logger.log(`Uploaded ${key} to ${BUCKET}`);
   }
-
-  async getSnapshot(week: string): Promise<string | null> {
-    if (!this.files) {
-      return null;
-    }
-
-    try {
-      const file = await this.files.download(`snapshots/${week}.json`);
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      return new TextDecoder().decode(bytes);
-    } catch {
-      return null;
-    }
-  }
 }

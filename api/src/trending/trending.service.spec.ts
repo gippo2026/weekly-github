@@ -223,6 +223,27 @@ describe('TrendingService', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it('caches the fallback snapshot during an outage', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('network down'))
+      .mockResolvedValue({ ok: true, text: async () => html });
+    vi.stubGlobal('fetch', fetchMock);
+    const { service, snapshots } = await createService();
+    const stored = {
+      week: getWeekKey(),
+      weekStart: weekStartUtc().toISOString(),
+      fetchedAt: new Date().toISOString(),
+      source: 'https://github.com/trending?since=weekly',
+      repos: [],
+    };
+    snapshots.get.mockResolvedValue(stored);
+
+    expect(await service.getWeeklyTrending()).toEqual(stored);
+    expect(await service.getWeeklyTrending()).toEqual(stored);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('returns 503 when an empty scrape has no stored fallback', async () => {
     vi.stubGlobal(
       'fetch',

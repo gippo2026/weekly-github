@@ -7,7 +7,7 @@ NestJS backend for the Weekly Repos board. See the [root README](../README.md) f
 - `GET /trending` — current ISO-week board; scrapes `https://github.com/trending?since=weekly` (Cheerio) and stores it if needed.
 - `GET /trending/weeks` — available edition keys, newest first.
 - `GET /trending/:week` — a stored edition, e.g. `2026-W48`.
-- `GET /trending/:week/summary` — two-sentence AI briefing via Neon AI Gateway (throttled; one cached summary per edition).
+- `GET /trending/search?q=...` — GitHub-wide repository search ranked by query relevance, with weekly gain and stars as tie-breakers.
 
 Frontend calls are `/api/*`; the Vite dev proxy rewrites `/api` → `/`, and in production a reverse proxy routes `/api/*` to this app.
 
@@ -19,11 +19,11 @@ A `@Cron('0 0 * * 1', { timeZone: 'UTC' })` job captures each new edition; the c
 
 ## Environment
 
-`main.ts` loads `.env.local` from the repo root (`process.loadEnvFile`); a production host can inject variables instead. `node --env-file=.env dist/main` also works with `api/.env`. See [`api/.env.example`](.env.example) and `neon.ts`.
+`main.ts` loads `.env.local` from the repo root (`process.loadEnvFile`); a production host can inject variables instead. `node --env-file=.env dist/main` also works with `api/.env`. See the root [`.env.example`](../.env.example) and `neon.ts`.
 
 - `DATABASE_URL`, `DATABASE_URL_UNPOOLED`
 - `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`
-- `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`
+- `GITHUB_TOKEN` (optional; raises the GitHub search rate limit)
 - `PORT` (default `3000`), `CORS_ORIGIN` (optional, comma-separated)
 
 ## Develop & test

@@ -1,298 +1,190 @@
 ---
 name: Weekly Repos
-description: A dated weekly scoreboard of the GitHub repositories gaining the most stars.
+description: A midnight release ledger for the week's fastest-growing GitHub repositories.
 colors:
-  warm-paper: "#f3f0e8"
-  panel: "#ede9df"
-  ink: "#16181b"
-  ink-muted: "#5f646c"
-  signal-vermillion: "#b93c22"
-  accent-deep: "#8e2e1a"
-  gain-green: "#2f6b5f"
-  gain-deep: "#24544b"
-  hairline: "#d8d3c7"
+  ground: "#0e1319"
+  panel: "#161d26"
+  porcelain: "#f2efe7"
+  porcelain-dim: "#a9b0ba"
+  hairline: "#2b3541"
+  signal: "#e2482a"
+  gain: "#4fd1a5"
+  gain-bright: "#8ff0cf"
 typography:
   display:
     fontFamily: '"Archivo", system-ui, sans-serif'
-    fontSize: "1.75rem"
+    fontSize: "2rem"
     fontWeight: 700
-    lineHeight: 1.5
-    letterSpacing: "-0.02em"
-  headline:
+    lineHeight: 1.1
+    letterSpacing: "-0.04em"
+  release:
     fontFamily: '"Archivo", system-ui, sans-serif'
-    fontSize: "1rem"
-    fontWeight: 600
-    lineHeight: 1.5
-    letterSpacing: "-0.01em"
+    fontSize: "4rem"
+    fontWeight: 700
+    lineHeight: 0.82
+    letterSpacing: "-0.05em"
+  release-mobile:
+    fontFamily: '"Archivo", system-ui, sans-serif'
+    fontSize: "3rem"
+    fontWeight: 700
+    lineHeight: 0.82
+    letterSpacing: "-0.05em"
   title:
     fontFamily: '"Archivo", system-ui, sans-serif'
-    fontSize: "1.125rem"
-    fontWeight: 400
+    fontSize: "1rem"
+    fontWeight: 700
     lineHeight: 1.5
+    letterSpacing: "-0.01em"
   body:
     fontFamily: '"Archivo", system-ui, sans-serif'
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
-  meta:
-    fontFamily: '"Archivo", system-ui, sans-serif'
-    fontSize: "0.8125rem"
-    fontWeight: 500
-    lineHeight: 1.5
+    letterSpacing: "0em"
   label:
     fontFamily: '"Archivo", system-ui, sans-serif'
     fontSize: "0.75rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.5
-    letterSpacing: "0.08em"
+    letterSpacing: "0.12em"
 rounded:
-  xs: "1px"
-  sm: "2px"
+  none: "0px"
 spacing:
-  shell-max: "1200px"
   gutter: "24px"
   gutter-compact: "16px"
-  block-gap: "20px"
+  block-gap: "24px"
   row-pad-y: "13px"
   cell-pad-x: "8px"
-  control-pad-y: "12px"
+  control-pad-y: "8px"
 components:
-  brand:
-    textColor: "{colors.ink}"
-    typography: "700 1rem/1.5 Archivo, system-ui, sans-serif"
-  nav-link:
-    textColor: "{colors.ink-muted}"
-    typography: "500 0.8125rem/1.5 Archivo, system-ui, sans-serif"
-    padding: "4px 0"
-  nav-link-active:
-    textColor: "{colors.ink}"
-    typography: "500 0.8125rem/1.5 Archivo, system-ui, sans-serif"
-    padding: "4px 0"
-  sort-button:
-    backgroundColor: transparent
-    textColor: "{colors.ink-muted}"
-    rounded: "{rounded.sm}"
-    padding: "7px 12px"
-    typography: "500 0.8125rem/1.5 Archivo, system-ui, sans-serif"
-  sort-button-selected:
-    backgroundColor: "{colors.signal-vermillion}"
-    textColor: "{colors.warm-paper}"
-    rounded: "{rounded.sm}"
-    padding: "7px 12px"
-    typography: "500 0.8125rem/1.5 Archivo, system-ui, sans-serif"
-  filter-select:
-    backgroundColor: "{colors.warm-paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "6px 10px"
-    height: "34px"
-    typography: "400 0.8125rem/1.5 Archivo, system-ui, sans-serif"
-  language-chip:
-    textColor: "{colors.ink-muted}"
-    rounded: "{rounded.sm}"
-    padding: "3px 8px"
-    typography: "400 0.75rem/1.5 Archivo, system-ui, sans-serif"
-  gain-track:
+  button-primary:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.ground}"
+    rounded: "{rounded.none}"
+    padding: "8px 12px"
+  button-secondary:
+    backgroundColor: "transparent"
+    textColor: "{colors.porcelain}"
+    rounded: "{rounded.none}"
+    padding: "8px 12px"
+  input:
     backgroundColor: "{colors.panel}"
-    rounded: "{rounded.xs}"
-    width: "88px"
-    height: "6px"
-  gain-fill:
-    backgroundColor: "{colors.gain-green}"
-    height: "100%"
-  retry-button:
-    backgroundColor: transparent
-    textColor: "{colors.signal-vermillion}"
-    rounded: "{rounded.sm}"
-    padding: "8px 16px"
-    typography: "600 0.8125rem/1.5 Archivo, system-ui, sans-serif"
-  retry-button-hover:
-    backgroundColor: "{colors.signal-vermillion}"
-    textColor: "{colors.warm-paper}"
-    rounded: "{rounded.sm}"
-    padding: "8px 16px"
-    typography: "600 0.8125rem/1.5 Archivo, system-ui, sans-serif"
-  skip-link:
-    backgroundColor: "{colors.signal-vermillion}"
-    textColor: "{colors.warm-paper}"
-    padding: "10px 16px"
-    typography: "600 0.8125rem/1.5 Archivo, system-ui, sans-serif"
+    textColor: "{colors.porcelain}"
+    rounded: "{rounded.none}"
+    padding: "6px 10px"
+  chip:
+    backgroundColor: "transparent"
+    textColor: "{colors.porcelain-dim}"
+    rounded: "{rounded.none}"
+    padding: "3px 8px"
 ---
 
 # Design System: Weekly Repos
 
 ## Overview
 
-**Creative North Star: "The Weekly Scoreboard"**
+**Creative North Star: "The Midnight Release Ledger"**
 
-Weekly Repos is a scoreboard, not a publication cover. Each visit opens a dated board where rank, repository, language, total stars, forks and weekly star gain sit in one ruled table; the gain bar is the loudest mark on the page. The voice is calm, precise and category-fluent — a results sheet developers can trust, not a campaign.
+Weekly Repos is a night-shift instrument for developers who want the week's open-source momentum in one glance. It is not a newspaper, a terminal, or a card dashboard. It is a release ledger printed in enamel: a dark ground, a large dated release number, porcelain type, one vermillion signal, and a mint gain rail that carries the only real excitement on the page.
 
-Warm Paper holds the field and Ink carries the type. Depth is flat: one hairline rule and one tonal Panel step do all the structural work, and nothing casts or lifts. Components are familiar, dense and quiet until hover — a sort segment fills with vermillion when selected, a row washes to Panel, a language chip wears its label in its own ink. Archivo is the only family, on a fixed rem scale with tabular numerals, so the board reads as comparable data rather than composed type.
-
-Motion is limited to 150ms state transitions; there is no entrance choreography, no second display face, and no ornament that delays the scan. The page refuses the editorial cover, the uniform card grid, the metric-hero template and decorative page-load animation.
+The world is dense but never noisy. Rows are ruled, not carded. Every control uses the browser's native semantics, styled in the system's square, bordered vocabulary. Colour does precise jobs: vermillion marks the current edition and selected control; mint marks gain and nothing else. Language is always written out, never encoded by hue.
 
 **Key Characteristics:**
 
-- Dated board with a sticky masthead, a sort/filter toolbar and a ruled data table
-- Weekly gain as the primary signal, set as a green value plus a proportional bar
-- One self-hosted Archivo family on a fixed rem scale, with tabular numerals throughout
-- Flat tonal depth: 1px rules and a single Panel step, no shadows
-- Vermillion and gain, each with one deep chip tone, reserved for time, gain and interactive signal
-- Language chips always carry their label, with a 1px border in currentColor
+- Midnight enamel ground with porcelain ink and one vermillion signal.
+- A 64px release number as the first-viewport anchor.
+- Comparative gain rails as the signature move.
+- Square corners, hairlines, tabular numerals, no shadows and no texture.
 
 ## Colors
 
-The palette is paper-and-ink with two restrained chromatic signal families, each with one deeper chip tone: vermillion for the current edition and interactive marks, green for gain.
+The palette is a dark enamel sign lit by two signals: vermillion for selection and mint for gain.
 
 ### Primary
 
-- **Signal Vermillion** (#b93c22): the current week key, the slash in the wordmark, the selected sort segment, text selection, the global focus ring, link hover underlines, navigation active underline, and the outline/invert of the retry action. It marks state and time; it never fills a data region.
-- **Accent Deep** (#8e2e1a): the restrained vermillion companion used for the Ruby chip only, where the standard accent would read too loud beside a label.
-
-### Secondary
-
-- **Gain Green** (#2f6b5f): the weekly gain value, the fill of its proportional bar, and the TypeScript chip. Because gain is the board's primary signal, green carries meaning rather than decoration.
-- **Gain Deep** (#24544b): the restrained green companion used for the Shell chip only.
+- **Signal Vermillion** (`{colors.signal}`): the current week, the selected sort, the release number, and the only filled control. Never a data region.
+- **Gain Mint** (`{colors.gain}`): weekly star gain, its numeral and its rail. **Gain Bright** (`{colors.gain-bright}`) marks the leader and the `+` sign.
 
 ### Neutral
 
-- **Warm Paper** (#f3f0e8): the page ground, masthead, toolbar-adjacent surfaces and sticky table header. Every reading surface returns to this value.
-- **Panel** (#ede9df): the one tonal step — hovered sort segments, hovered rows, the gain-bar track, skeleton lines and skeleton bars. It never becomes a card.
-- **Ink** (#16181b): primary text, repository names, the Go chip, and the emphasised rule under the table header.
-- **Muted Ink** (#5f646c): secondary text, navigation at rest, board metadata, the Objective-C chip, table header labels and the small colophon/footer copy; the fallback for any unlisted language.
-- **Hairline** (#d8d3c7): 1px dividers, cell rules, resting link underlines and the select border. Language chips draw their own 1px border in currentColor instead.
+- **Enamel Ground** (`{colors.ground}`): page and masthead ground.
+- **Raised Panel** (`{colors.panel}`): inputs, detail rows, skeleton lines and the gain rail bed.
+- **Porcelain** (`{colors.porcelain}`): primary text.
+- **Dim Porcelain** (`{colors.porcelain-dim}`): secondary text, labels, chips and borders.
+- **Hairline** (`{colors.hairline}`): every boundary at 1px.
 
-### Named Rules
-
-**The Accent Signal Rule.** Signal Vermillion marks the current week, the selected sort segment and interactive state. Accent Deep is its chip-only companion. Neither fills a data region, and neither shares an element with a gain tone.
-
-**The Gain Green Rule.** Gain Green carries the weekly gain value and bar plus the TypeScript chip; Gain Deep carries the Shell chip. Nothing else wears green, and no count that is not this week's gain is green.
-
-**The Hairline Rule.** Every boundary is a single 1px rule; Hairline is the default and the only heavier line is the 1px Muted Ink rule under the table header. Language chips draw that 1px rule in currentColor so the border matches the label. No border boxes, no double rules.
-
-**The Language Chip Rule.** A chip is never a swatch: the language name is always present as text, and its colour is confined to that label and its matching 1px border. TypeScript→Gain Green, Python→Signal Vermillion, Go→Ink, Ruby→Accent Deep, Shell→Gain Deep, Objective-C→Muted Ink; any other language falls back to Muted Ink.
+**The Two-Signal Rule.** Vermillion chooses; mint measures. No third hue enters the system.
 
 ## Typography
 
-**Display Font:** Archivo (self-hosted variable 400–700, with `system-ui, sans-serif` fallback)
-**Body Font:** Archivo (same file and stack)
-**Label/Mono Font:** none — Archivo covers every role; no separate monospace face.
-
-**Character:** A single neutral grotesque across the whole board, set on a fixed rem ladder with lining, tabular figures. Nothing is scaled fluidly or swapped for a display face; hierarchy comes from size, weight and spacing alone.
+One family, Archivo, carries every role. Its variable weights give hierarchy without a display serif or a decorative mono.
 
 ### Hierarchy
 
-- **Display** (700, 1.75rem / 28px, line-height 1.5, -0.02em): the board heading and About heading. The largest type on the site.
-- **Headline** (600, 1rem / 16px, line-height 1.5, -0.01em): repository names in the table and the wordmark at 700.
-- **Title** (400, 1.125rem / 18px, line-height 1.5): About page section headings.
-- **Body** (400, 0.875rem / 14px, line-height 1.5): table cells and state-panel copy; About prose is 1rem / 16px at line-height 1.65, capped at 68ch.
-- **Meta** (500, 0.8125rem / 13px, line-height 1.5): navigation, week metadata, sort buttons, filter, retry and skip link.
-- **Label** (600, 0.75rem / 12px, line-height 1.5, 0.08em uppercase): sticky table header. The same 0.75rem step at weight 400, no tracking, serves language chips, the source note and the footer.
-- Base body is 16px with line-height 1.5; the scale steps are 0.75 / 0.8125 / 0.875 / 1 / 1.125 / 1.75rem.
+- **Release** (700, `4rem` / `3rem` on mobile, line-height `0.82`, tracking `-0.05em`): the ISO week number, set as a release tag.
+- **Display** (700, `2rem`, line-height `1.1`, tracking `-0.04em`): the page title.
+- **Title** (700, `1rem`, tracking `-0.01em`): repository names.
+- **Body** (400, `0.875rem`, line-height `1.5`): table cells and detail copy.
+- **Label** (700, `0.75rem`, uppercase, tracking `0.12em`): column heads and control labels.
 
-### Named Rules
-
-**The One Family Rule.** Archivo is the only face, self-hosted in latin and latin-ext variable files, with `font-synthesis: none`. No second display face, no synthesized weight, no fluid clamp scale.
-
-**The Tabular Rule.** Every numeric column and date metadata uses `font-variant-numeric: tabular-nums`. Counts compress to one decimal with a `k` suffix at 1,000 and above; ranks and gains stay comparable down the column.
+**The Tabular Rule.** Every numeric column, date range and release number uses `font-variant-numeric: tabular-nums`.
 
 ## Layout
 
-A single 1200px-centred shell (`width: min(1200px, 100%)`) with 24px gutters, 16px below 720px. The shell is a flex column of at least viewport height: sticky masthead, `main` with 32px top and 72px bottom padding, then the footer.
+A 1200px shell with 24px gutters, 16px on small screens. The masthead is sticky at 72px; the table header sticks below it. The board head is a three-column grid of release number, title and meta; at 720px it becomes two columns with meta spanning the row. The toolbar wraps, and at 720px the language, stars and forks columns are replaced by compact text inside the repository cell.
 
-The masthead sticks at inset-block-start 0 (z-index 10), is at least 68px tall with 14px vertical padding, 24px gaps and a 1px bottom Hairline rule. `html` reserves 68px of scroll padding. Inside `main`, the board header is a wrapping baseline-aligned row with a 24px gap and 20px bottom margin; its week key and date range sit 16px apart. The toolbar is a wrapping row with 16px gap and 12px vertical padding, closed by Hairline rules above and below. Sort segments sit 4px apart; the gain cell separates value and track by 12px.
-
-The board is a full-width, border-collapsed table. Header cells stick at 68px (z-index 2, Warm Paper background, 1px Muted Ink bottom rule, 10px 8px padding, uppercase labels); body cells use 13px 8px padding and a 1px Hairline bottom rule, removed on the last row. The rank column is 48px wide. The table caption is visually hidden but present for assistive technology. The first viewport is intended to hold the sticky masthead, the dated board header, the toolbar, the table header and at least five rows with visible gain bars.
-
-At 720px and below: gutters drop to 16px, nav gap to 14px, the Language/Stars/Forks columns are hidden and the language reappears as a small coloured line under the repository name, the gain track narrows from 88px to 56px and its gap closes to 8px, and the footer stacks. The table header keeps its 68px sticky offset and the wrapper keeps its width — there is no mobile overflow override — so the header sits directly below the 68px masthead while scanning.
+**The Release Number Rule.** The first viewport leads with the week number, not a hero, card or metric cluster.
 
 ## Elevation & Depth
 
-Flat by default. There is no shadow vocabulary anywhere in the system. Depth is conveyed by one Hairline rule, one heavier Muted Ink rule under the table header, a single Panel tonal step on hover and in the gain track, and the z-index layering of the two paper-backed sticky elements (masthead 10, table header 2). No stacking, lift, glow, backdrop filter or offset shadow is used.
-
-### Named Rules
-
-**The Flat-By-Default Rule.** A row is a rule and some type; a control is a border and a label. Nothing lifts off the paper, at rest or on hover.
+Flat enamel. Depth comes from `panel` against `ground` and from 1px rules, never from shadows, gradients, glass or grain. A detail row adds a 2px vermillion leading rule; it is a state mark, not elevation.
 
 ## Shapes
 
-Almost square. Controls and the language chip use a 2px radius; the gain track and skeleton lines use 1px; the masthead, table, panels and skip link are square. Geometry comes from 1px rules rather than corners — no pills, circles, cards, clipped corners or decorative silhouettes. The global focus ring is a 2px Signal Vermillion outline with a 2px offset.
+Square corners only (`0px`). Controls are 1px-bordered rectangles. Chips are bordered labels. The gain rail is a hairline-grained rectangle with a square mint fill.
 
-### Named Rules
-
-**The Two-Radius Rule.** Only 1px and 2px radii exist. If a surface needs a larger corner, it is the wrong surface for this system.
+**The Hairline Rule.** Every boundary is 1px, except the 2px detail-row state rule.
 
 ## Components
 
-### Masthead & Wordmark
+### Buttons
 
-- **Shape:** full-width, square, 1px bottom Hairline rule; `weekly` in Ink with `/repos` in Signal Vermillion, 700 at 1rem.
-- **Behaviour:** sticky at 0, paper-backed; brand and two links are always reachable.
+- **Shape:** square, 1px hairline border, `8px 12px` padding.
+- **Primary:** signal fill with enamel-ground text; used only for the selected sort.
+- **Secondary / ghost:** transparent with porcelain text, hairline border; hover raises border and text to signal on hover-capable pointers.
 
-### Navigation
+### Inputs and selects
 
-- **Style:** two text links, Muted Ink, 500 at 0.8125rem, 4px vertical padding, a transparent 2px bottom border and no underline.
-- **States:** hover and active route move to Ink and change the bottom border to Signal Vermillion; transitions are 150ms ease-out. Focus uses the global vermillion ring.
+- **Style:** panel ground, hairline border, porcelain text, square corners, `36px` minimum height.
+- **Labels:** uppercase 12px labels bound with `htmlFor`; the visible label is in the accessible name.
+- **Focus:** 2px signal outline with 2px offset.
 
-### Sort Segmented Control
+### Chips
 
-- **Shape:** 2px radius, 1px transparent border, 7px 12px padding, 500 at 0.8125rem.
-- **Rest / Hover:** Muted Ink on transparent; hover washes to Panel and Ink.
-- **Selected:** `aria-pressed="true"` inverts to Signal Vermillion fill and border with Warm Paper text (4.94:1). All three state changes transition over 150ms ease-out.
+- **Style:** text label always present; hairline border; dim porcelain text; no language colour coding.
 
-### Language Filter
+### Gain rail
 
-- **Style:** native select, 34px minimum height, 6px 10px padding, 1px Hairline border, 2px radius, Warm Paper background, 400 at 0.8125rem, paired with a Muted Ink label.
-- **Hover:** border darkens to Muted Ink; no custom dropdown, icon or scrollbar styling.
+- **Style:** an 88px (56px on mobile) by 8px panel track with 10px hairline ticks; a square mint fill scaled to the leader. The leader uses gain bright.
+- **Rule:** the rail is `aria-hidden`; the `+` number is the accessible value.
 
-### Board Table & Row
+### Detail row
 
-- **Shape:** full-width collapsed table; header sticks at 68px over Warm Paper; body cells are ruled below in Hairline and the last row drops its rule.
-- **Cells:** rank 48px in Muted Ink at 600; repository name 1rem/600 with the owner in Muted Ink/400; numbers right-aligned and tabular.
-- **State:** on hover-capable devices the whole row washes to Panel; the empty state centres a Muted Ink message with a clear-filter button.
-
-### Language Chip
-
-- **Style:** inline block, max-width 130px, 3px 8px padding, 1px currentColor border, 2px radius, 0.75rem text, ellipsis on overflow. The mobile line under the repository name uses the same colour at the same size.
-- **Colour:** TypeScript→Gain Green, Python→Signal Vermillion, Go→Ink, Ruby→Accent Deep, Shell→Gain Deep, Objective-C→Muted Ink; unlisted languages fall back to Muted Ink.
-- **State:** static and never colour-only — the label is always present and the chip is not a filter button.
-
-### Gain Bar
-
-- **Style:** value in Gain Green at 700 with a 56px minimum width, beside an 88px × 6px Panel track with a 1px radius; the fill is Gain Green at a percentage of the week's maximum gain.
-- **Responsive:** the track narrows to 56px at 720px and below. The track is `aria-hidden`; the value is the accessible signal.
-
-### Error / Retry
-
-- **Style:** Muted Ink guidance on the paper ground; the retry button is a 2px-radius outline in Signal Vermillion, 8px 16px padding, 600 at 0.8125rem.
-- **States:** hover inverts to a vermillion fill with Warm Paper text; focus uses the global ring; the error panel itself has no border or card.
-
-### Skeleton & Source Note
-
-- **Style:** six placeholder rows drawn as 10px lines and 6px bars in Panel on 1px Hairline rules; the source note is 0.75rem Muted Ink above a Hairline rule at the board's foot.
-
-### Skip Link
-
-- **Style:** Signal Vermillion fill, Warm Paper text, 10px 16px padding, no radius, parked 80px above the shell.
-- **State:** focus slides it to 10px over 150ms ease-out; the global focus ring applies.
+- **Style:** panel ground with a 2px vermillion leading rule; a bordered text toggle with `aria-expanded` and `aria-controls`.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep weekly gain in Gain Green and set every numeric column and date range in tabular numerals.
-- **Do** build structure from 1px rules and the single Panel tonal step.
-- **Do** keep the masthead and table header paper-backed and sticky at 68px at every width, so the header sits directly under the masthead on mobile.
-- **Do** keep interaction quiet until hover: rows wash to Panel, sort segments wash to Panel and invert to Signal Vermillion when selected, nav underlines warm to vermillion.
-- **Do** pair every language chip with its visible label and a 1px currentColor border.
-- **Do** keep all state transitions at 150ms ease-out and reduce them to 0.01ms under `prefers-reduced-motion`.
-- **Do** keep the table caption, announced rank numerals and keyboard access to every control.
+- **Do** lead each edition with the release number and a dated range.
+- **Do** keep the gain rail as the brightest element after the release number.
+- **Do** use native controls and keep every label, error and empty state plain and specific.
+- **Do** gate hover-only styling behind `@media (hover: hover)`.
 
 ### Don't:
 
-- **Don't** add a shadow, lift, card, pill or second display face; depth is ruled and tonal.
-- **Don't** build an editorial cover, a uniform card grid, a metric hero or page-load choreography.
-- **Don't** encode language in colour alone; the chip's text label is always present.
-- **Don't** invent rank-movement glyphs or arrows; the board shows rank as a number.
-- **Don't** use custom scrollbars, gradient text, a third hue, or synthesized font weights; Accent Deep and Gain Deep are tonal variants of the two signals.
-- **Don't** spend vermillion on data regions; it marks the current week, the selected control and interactive state only.
+- **Don't** add cards, shadows, gradients, grain, glass or a third hue.
+- **Don't** encode language in colour; the chip label is always present.
+- **Don't** spend vermillion on data. It selects and marks the week; mint measures gain.
+- **Don't** invent rank-movement glyphs or renumber the trending rank after sorting.
+- **Don't** introduce a second typeface; Archivo carries every role.

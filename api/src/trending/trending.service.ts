@@ -7,10 +7,11 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { CACHE_MANAGER, Cache } from '@nestjs/cache-manager';
+import { OnOneInstance, WithoutOverlapping } from '@nestjs/locks';
 import { Cron } from '@nestjs/schedule';
-import * as cheerio from 'cheerio';
 import { SnapshotService } from './snapshot.service.js';
-import type { TrendingRepo, TrendingResponse } from './trending.types.js';
+import { parseTrending } from './trending.parser.js';
+import type { TrendingResponse } from './trending.types.js';
 import { getWeekKey, weekStartFromKey } from './week.js';
 
 const TRENDING_URL = 'https://github.com/trending?since=weekly';
@@ -25,12 +26,13 @@ export class TrendingService {
   ) {}
 
   async getWeeklyTrending(week?: string): Promise<TrendingResponse> {
-    const requested = week ?? getWeekKey();
+    const currentWeek = getWeekKey();
+    const requested = week ?? currentWeek;
     if (!this.snapshots.isValidWeek(requested)) {
       throw new BadRequestException('Invalid week key');
     }
 
-    if (week && week !== getWeekKey()) {
+    if (week && week !== currentWeek) {
       const stored = await this.snapshots.get(week);
       if (!stored) {
         throw new NotFoundException('No snapshot for that week');
@@ -54,6 +56,8 @@ export class TrendingService {
       );
       const fallback = await this.snapshots.get(requested);
       if (fallback) {
+        // Serve the stored edition briefly so an outage does not trigger a scrape per request.
+        await this.cacheManager.set(key, fallback, 60_000);
         return fallback;
       }
       throw new ServiceUnavailableException(
@@ -73,6 +77,8 @@ export class TrendingService {
     timeZone: 'UTC',
     waitForCompletion: true,
   })
+  @OnOneInstance({ key: 'trending:weekly-snapshot' })
+  @WithoutOverlapping()
   async captureWeeklySnapshot(): Promise<void> {
     const week = getWeekKey();
     try {
@@ -115,7 +121,7 @@ export class TrendingService {
       throw new Error(`GitHub responded with ${response.status}`);
     }
 
-    const repos = this.parseTrending(await response.text());
+    const repos = parseTrending(await response.text());
     // Never overwrite a good snapshot with an empty parse (e.g. markup change).
     if (repos.length === 0) {
       throw new Error('Parsed zero repositories from GitHub trending page');
@@ -132,47 +138,5 @@ export class TrendingService {
     await this.snapshots.put(payload);
     this.logger.log(`Scraped ${repos.length} repos for ${week}`);
     return payload;
-  }
-
-  private parseTrending(html: string): TrendingRepo[] {
-    const $ = cheerio.load(html);
-    const repos: TrendingRepo[] = [];
-
-    $('article.Box-row').each((index, element) => {
-      const row = $(element);
-      const href = row.find('h2 a').attr('href') ?? '';
-      const [owner, name] = href.replace(/^\//, '').split('/');
-      if (!owner || !name) {
-        return;
-      }
-
-      const starsLinks = row.find('a.Link--muted');
-      repos.push({
-        rank: index + 1,
-        owner,
-        name,
-        fullName: `${owner}/${name}`,
-        url: `https://github.com/${owner}/${name}`,
-        description: this.clean(row.find('p.col-9').text()),
-        language:
-          this.clean(row.find('[itemprop="programmingLanguage"]').text()) ||
-          null,
-        stars: this.toNumber(starsLinks.eq(0).text()),
-        forks: this.toNumber(starsLinks.eq(1).text()),
-        starsThisWeek: this.toNumber(
-          row.find('div.f6 span.float-sm-right').text(),
-        ),
-      });
-    });
-
-    return repos;
-  }
-
-  private clean(text: string): string {
-    return text.replace(/\s+/g, ' ').trim();
-  }
-
-  private toNumber(text: string): number {
-    return Number(text.replace(/[^\d]/g, '')) || 0;
   }
 }

@@ -1,9 +1,10 @@
-import { Link, Outlet } from "@tanstack/react-router";
+import { HeadContent, Link, Outlet } from "@tanstack/react-router";
 import { defaultBoardSearch } from "../lib/search.ts";
 
 export function RootLayout() {
   return (
     <div className="app-shell">
+      <HeadContent />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -20,6 +21,14 @@ export function RootLayout() {
             activeProps={{ className: "active" }}
           >
             Board
+          </Link>
+          <Link
+            to="/search"
+            search={{ q: "" }}
+            className="nav-link"
+            activeProps={{ className: "active" }}
+          >
+            Search
           </Link>
           <Link to="/about" className="nav-link" activeProps={{ className: "active" }}>
             About

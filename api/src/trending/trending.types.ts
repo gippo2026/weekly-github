@@ -18,3 +18,24 @@ export interface TrendingResponse {
   source: string;
   repos: TrendingRepo[];
 }
+
+export interface SearchRepo {
+  fullName: string;
+  owner: string;
+  name: string;
+  url: string;
+  description: string;
+  language: string | null;
+  topics: string[];
+  stars: number;
+  forks: number;
+  bestGain: number | null;
+  bestWeek: string | null;
+}
+
+export interface SearchResponse {
+  query: string;
+  totalCount: number;
+  incomplete: boolean;
+  repos: SearchRepo[];
+}

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { getWeekKey as getServerWeekKey } from "../../api/src/trending/week.ts";
 import { getWeekKey } from "./useCurrentWeek.ts";
 
 describe("getWeekKey", () => {
@@ -22,5 +23,18 @@ describe("getWeekKey", () => {
     ["2027-01-04T12:00:00Z", "2027-W01"],
   ])("maps %s to ISO week %s", (input, expected) => {
     expect(getWeekKey(new Date(input))).toBe(expected);
+  });
+
+  // The two implementations live in different packages; keep their output identical.
+  it("matches the API's week key", () => {
+    const dates = [
+      "2021-01-01T12:00:00Z",
+      "2026-11-30T00:00:00Z",
+      "2026-12-31T23:59:59Z",
+      "2027-01-04T12:00:00Z",
+    ];
+    for (const date of dates) {
+      expect(getWeekKey(new Date(date))).toBe(getServerWeekKey(new Date(date)));
+    }
   });
 });

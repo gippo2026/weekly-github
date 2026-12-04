@@ -1,7 +1,8 @@
 import { Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
-import { Pool } from '@neondatabase/serverless';
+import type { Pool } from '@neondatabase/serverless';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { DatabaseService } from './database.service.js';
 import { ObjectStorageService } from './object-storage.service.js';
 import type { TrendingResponse } from './trending.types.js';
 import { isValidWeekKey } from './week.js';
@@ -26,9 +27,11 @@ export class SnapshotService implements OnModuleInit {
   private readonly logger = new Logger(SnapshotService.name);
   private readonly pool: Pool | null;
 
-  constructor(@Optional() private readonly storage?: ObjectStorageService) {
-    const url = process.env.DATABASE_URL;
-    this.pool = url ? new Pool({ connectionString: url }) : null;
+  constructor(
+    private readonly database: DatabaseService,
+    @Optional() private readonly storage?: ObjectStorageService,
+  ) {
+    this.pool = database.pool;
   }
 
   async onModuleInit(): Promise<void> {
@@ -37,24 +40,15 @@ export class SnapshotService implements OnModuleInit {
       return;
     }
 
-    // Neon recommends a direct connection for schema changes; the pooled
-    // connection remains in use for normal reads and writes.
-    const ddlUrl =
-      process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
-    const migrationPool = new Pool({ connectionString: ddlUrl });
-    try {
-      await migrationPool.query(`
-        CREATE TABLE IF NOT EXISTS weekly_snapshots (
-          week TEXT PRIMARY KEY,
-          week_start TIMESTAMPTZ NOT NULL,
-          fetched_at TIMESTAMPTZ NOT NULL,
-          source TEXT NOT NULL,
-          repos JSONB NOT NULL
-        )
-      `);
-    } finally {
-      await migrationPool.end();
-    }
+    await this.database.ddl(`
+      CREATE TABLE IF NOT EXISTS weekly_snapshots (
+        week TEXT PRIMARY KEY,
+        week_start TIMESTAMPTZ NOT NULL,
+        fetched_at TIMESTAMPTZ NOT NULL,
+        source TEXT NOT NULL,
+        repos JSONB NOT NULL
+      )
+    `);
     this.logger.log('Weekly snapshots table is ready');
   }
 

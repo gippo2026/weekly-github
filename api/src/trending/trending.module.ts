@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { CacheModule } from '@nestjs/cache-manager';
-import { AiSummaryService } from './ai-summary.service.js';
+import { DatabaseService } from './database.service.js';
+import { PgLockStore } from './lock-store.js';
 import { ObjectStorageService } from './object-storage.service.js';
+import { SearchService } from './search.service.js';
 import { SnapshotService } from './snapshot.service.js';
 import { TrendingController } from './trending.controller.js';
 import { TrendingService } from './trending.service.js';
@@ -15,9 +17,11 @@ import { TrendingService } from './trending.service.js';
   controllers: [TrendingController],
   providers: [
     TrendingService,
+    SearchService,
     SnapshotService,
+    DatabaseService,
+    PgLockStore,
     ObjectStorageService,
-    AiSummaryService,
   ],
 })
 export class TrendingModule {}

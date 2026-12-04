@@ -1,25 +1,13 @@
 import { queryOptions } from "@tanstack/react-query";
 
-export interface TrendingRepo {
-  rank: number;
-  owner: string;
-  name: string;
-  fullName: string;
-  url: string;
-  description: string;
-  language: string | null;
-  stars: number;
-  forks: number;
-  starsThisWeek: number;
-}
-
-export interface TrendingResponse {
-  week: string;
-  weekStart: string;
-  fetchedAt: string;
-  source: string;
-  repos: TrendingRepo[];
-}
+// The API's types are the single source of truth for the client contract.
+import type {
+  SearchRepo,
+  SearchResponse,
+  TrendingRepo,
+  TrendingResponse,
+} from "../../api/src/trending/trending.types.ts";
+export type { SearchRepo, SearchResponse, TrendingRepo, TrendingResponse };
 
 export interface WeekList {
   weeks: string[];
@@ -37,6 +25,14 @@ export const weeksOptions = () =>
   queryOptions({
     queryKey: ["trending-weeks"],
     queryFn: () => fetchJson<WeekList>("/api/trending/weeks"),
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+  });
+
+export const searchOptions = (query: string) =>
+  queryOptions({
+    queryKey: ["github-search", query],
+    queryFn: () => fetchJson<SearchResponse>(`/api/trending/search?q=${encodeURIComponent(query)}`),
     staleTime: 60_000,
     refetchOnWindowFocus: false,
   });

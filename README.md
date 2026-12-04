@@ -46,7 +46,6 @@ The board reads GitHub Trending's weekly list, stores each edition in Neon Postg
 | Archive         | Pick any stored edition from the Edition selector.                                              |
 | Copy-out        | Copy the filtered view or the full edition as Markdown or CSV, with scope and counts announced. |
 | Inline detail   | Expand a row for the full description and stats — no modal, no lost context.                    |
-| AI briefing     | An optional two-sentence summary of the real board data through the Neon AI Gateway.            |
 
 > The archive contains editions captured from the moment the app is deployed. GitHub Trending does not expose historical rankings, so earlier weeks cannot be backfilled.
 
@@ -140,16 +139,14 @@ flowchart LR
   GH[GitHub Trending<br/>weekly] --> API[NestJS API<br/>scrape + cache]
   API --> DB[(Neon Postgres<br/>weekly_snapshots)]
   API --> OBJ[(Neon Object Storage<br/>snapshots/*.json)]
-  API --> AI[Neon AI Gateway<br/>optional summary]
   DB --> UI[React leaderboard]
   OBJ --> UI
-  AI --> API
 ```
 
 1. The API scrapes `https://github.com/trending?since=weekly` with Cheerio.
 2. Each edition is upserted into Postgres by ISO week and uploaded as a JSON object.
 3. TanStack Query caches one entry per week on the client; `keepPreviousData` keeps the board usable while another edition loads.
-4. A Monday 00:00 UTC cron captures the new edition. The first request also captures it if needed.
+4. A Monday 00:00 UTC cron captures the new edition on one instance (Postgres-backed lock). The first request also captures it if needed.
 5. If GitHub is unavailable, the stored snapshot is served; with no snapshot, the API returns `503`.
 
 ## Configuration
@@ -160,21 +157,19 @@ flowchart LR
 | -------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Postgres       | `DATABASE_URL`, `DATABASE_URL_UNPOOLED`                                           | Pooled queries for the app; direct connection for `CREATE TABLE IF NOT EXISTS`. |
 | Object Storage | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | JSON backup of every edition.                                                   |
-| AI Gateway     | `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                               | `GET /api/trending/:week/summary`. Requires paid AI Gateway credits.            |
+| GitHub Search  | `GITHUB_TOKEN`                                                                    | Set in production: 30 search requests/minute instead of 10 per IP.              |
 | CORS           | `CORS_ORIGIN`                                                                     | Comma-separated frontend origins. Unset allows any origin.                      |
 
-Secrets in `.env.local` and `api/.env` are git-ignored. `api/.env.example` documents the local fallback values.
+Secrets in `.env.local` and `api/.env` are git-ignored. The root `.env.example` documents the local fallback values.
 
 ## API
 
-| Route                             | Description                                      |
-| --------------------------------- | ------------------------------------------------ |
-| `GET /api/trending`               | Current edition; scrapes and stores it if needed |
-| `GET /api/trending/weeks`         | Available edition keys, newest first             |
-| `GET /api/trending/:week`         | A stored edition, e.g. `2026-W48`                |
-| `GET /api/trending/:week/summary` | AI-generated briefing from the real board data   |
-
-The summary route is rate-limited and caches one result per edition. Without AI Gateway credits it returns a clear `503` instead of a partial answer.
+| Route                            | Description                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `GET /api/trending`              | Current edition; scrapes and stores it if needed                                                    |
+| `GET /api/trending/weeks`        | Available edition keys, newest first                                                                |
+| `GET /api/trending/:week`        | A stored edition, e.g. `2026-W48`                                                                   |
+| `GET /api/trending/search?q=...` | GitHub-wide repository search, ranked by query relevance with weekly gain and stars as tie-breakers |
 
 ## Validation
 
@@ -191,11 +186,11 @@ npm run test:e2e       # end-to-end smoke test
 
 ## Deployment
 
-The dev proxy does not apply in production. Serve the built `dist/` and route `/api/*` to the NestJS app behind a reverse proxy. Set `DATABASE_URL` so editions persist in Neon; no local disk state is required. Inject the remaining Neon variables from the same branch to enable backups and the summary endpoint.
+The dev proxy does not apply in production. Serve the built `dist/` and route `/api/*` to the NestJS app behind a reverse proxy. Set `DATABASE_URL` so editions persist in Neon; no local disk state is required. Inject the remaining Neon variables from the same branch to enable backups.
 
 ## Design system
 
-The visual system is recorded in `DESIGN.md` and the compact `.impeccable/design.json`. In short: warm paper `#f3f0e8`, ink `#16181b`, signal vermillion `#b93c22`, gain green `#2f6b5f`, one self-hosted Archivo family, fixed rem scale, 1px hairlines, flat tonal depth, tabular numerals, and no orchestrated page-load motion.
+The visual system is recorded in `DESIGN.md` and the compact `.impeccable/design.json`. In short: enamel ground `#0e1319`, porcelain ink `#f2efe7`, signal vermillion `#e2482a`, gain mint `#4fd1a5`, one self-hosted Archivo family, a 64px release number, square hairline controls, tabular numerals, a signature gain rail, and no shadows, cards, gradients or grain.
 
 ## Troubleshooting
 
@@ -203,7 +198,6 @@ The visual system is recorded in `DESIGN.md` and the compact `.impeccable/design
 | ----------------------------------- | --------------------------------------------------------------------------------------- |
 | Board shows `503`                   | GitHub fetch failed and no snapshot exists. Check network access, then retry.           |
 | Empty board after switching edition | The language filter may not exist in that edition; it falls back to _All languages_.    |
-| AI summary unavailable              | Add AI Gateway credits in Neon Billing. Auth and model discovery already work.          |
 | Local data not persisting           | Without `DATABASE_URL`, snapshots live under `api/data/snapshots/` and are git-ignored. |
 | CORS errors in the browser          | Set `CORS_ORIGIN` to your frontend origin.                                              |
 
@@ -212,7 +206,7 @@ The visual system is recorded in `DESIGN.md` and the compact `.impeccable/design
 ```text
 .
 ├── api/                 NestJS scraper, scheduler, Neon integrations
-│   └── src/trending/    service, controller, snapshots, storage, AI summary
+│   └── src/trending/    service, controller, snapshots, storage
 ├── src/                 React leaderboard (Vite+)
 │   ├── api/             TanStack Query options
 │   ├── components/      layout and UI pieces
