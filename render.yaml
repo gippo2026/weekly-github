@@ -8,7 +8,7 @@ services:
     plan: free
     region: oregon
     rootDir: api
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start:prod
     healthCheckPath: /trending/weeks
     envVars:
@@ -35,7 +35,7 @@ services:
   - type: web
     name: weekly-repos-web
     runtime: static
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     staticPublishPath: ./dist
     routes:
       - type: rewrite
