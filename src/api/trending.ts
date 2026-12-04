@@ -13,7 +13,11 @@ export interface WeekList {
   weeks: string[];
 }
 
-async function fetchJson<T>(url: string): Promise<T> {
+// Locally the Vite proxy handles /api; a deployed static site calls the API service directly.
+const apiBase = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+
+async function fetchJson<T>(path: string): Promise<T> {
+  const url = `${apiBase}${path}`;
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Request failed with status ${response.status}`);

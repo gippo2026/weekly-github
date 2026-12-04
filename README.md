@@ -29,7 +29,7 @@ The board reads GitHub Trending's weekly list, stores each edition in Neon Postg
 - [Configuration](#configuration)
 - [API](#api)
 - [Validation](#validation)
-- [Deployment](#deployment)
+- [Deployment on Render](#deployment-on-render)
 - [Design system](#design-system)
 - [Troubleshooting](#troubleshooting)
 - [Project layout](#project-layout)
@@ -184,9 +184,18 @@ npm test               # parsing, week keys, snapshots, caching
 npm run test:e2e       # end-to-end smoke test
 ```
 
-## Deployment
+## Deployment on Render
 
-The dev proxy does not apply in production. Serve the built `dist/` and route `/api/*` to the NestJS app behind a reverse proxy. Set `DATABASE_URL` so editions persist in Neon; no local disk state is required. Inject the remaining Neon variables from the same branch to enable backups.
+`render.yaml` is a Render Blueprint. Create a new Blueprint from this repository; it provisions two services:
+
+- `weekly-repos-api` — the NestJS API, built from `api/`, with a health check at `/trending/weeks`.
+- `weekly-repos-web` — a static site publishing the Vite `dist/` build, with an SPA rewrite to `index.html`.
+
+Render prompts for the secret values when the Blueprint is first created. Supply the Neon pooled `DATABASE_URL` and direct `DATABASE_URL_UNPOOLED` so editions persist. `GITHUB_TOKEN` is strongly recommended in production; the Neon object-storage variables are optional and can be left blank to skip JSON backups.
+
+The static build bakes `VITE_API_URL` into the bundle, so it points at `https://weekly-repos-api.onrender.com`. The API's `CORS_ORIGIN` is set to `https://weekly-repos-web.onrender.com`. If you add custom domains, update both values and rebuild the static site.
+
+On any other host, serve the built `dist/` and route `/api/*` to the NestJS app behind a reverse proxy; set `VITE_API_URL` before the frontend build and `CORS_ORIGIN` on the API.
 
 ## Design system
 

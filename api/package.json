@@ -6,6 +6,9 @@
   "license": "UNLICENSED",
   "author": "",
   "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "build": "nest build",
     "deploy": "nest deploy",

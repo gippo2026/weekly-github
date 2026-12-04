@@ -1,0 +1,47 @@
+# Render Blueprint. Neon stays the database: its connection strings are entered
+# when the Blueprint is first created (they are never stored in this file).
+services:
+  # NestJS scraper/API. The static site calls this service directly.
+  - type: web
+    name: weekly-repos-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: api
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /trending/weeks
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://weekly-repos-web.onrender.com
+      - key: DATABASE_URL
+        sync: false # Neon pooled connection string
+      - key: DATABASE_URL_UNPOOLED
+        sync: false # Neon direct connection, used once for CREATE TABLE
+      - key: GITHUB_TOKEN
+        sync: false # Optional locally; set it in production for 30 search requests/minute
+      - key: AWS_ACCESS_KEY_ID
+        sync: false # Neon object storage; leave blank to skip JSON backups
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_ENDPOINT_URL_S3
+        sync: false
+      - key: AWS_REGION
+        sync: false
+
+  # Vite build published to Render's CDN. TanStack Router uses the SPA fallback.
+  - type: web
+    name: weekly-repos-web
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # Baked into the bundle at build time by Vite.
+      - key: VITE_API_URL
+        value: https://weekly-repos-api.onrender.com
