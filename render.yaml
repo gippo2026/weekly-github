@@ -15,7 +15,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: CORS_ORIGIN
-        value: https://weekly-repos-web.onrender.com
+        value: https://weekly.dpdns.org,https://weekly-repos-web.onrender.com
       - key: DATABASE_URL
         sync: false # Neon pooled connection string
       - key: DATABASE_URL_UNPOOLED
@@ -37,6 +37,8 @@ services:
     runtime: static
     buildCommand: npm ci --include=dev && npm run build
     staticPublishPath: ./dist
+    domains:
+      - weekly.dpdns.org
     routes:
       - type: rewrite
         source: /*

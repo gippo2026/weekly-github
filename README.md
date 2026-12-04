@@ -193,7 +193,7 @@ npm run test:e2e       # end-to-end smoke test
 
 Render prompts for the secret values when the Blueprint is first created. Supply the Neon pooled `DATABASE_URL` and direct `DATABASE_URL_UNPOOLED` so editions persist. `GITHUB_TOKEN` is strongly recommended in production; the Neon object-storage variables are optional and can be left blank to skip JSON backups.
 
-The static build bakes `VITE_API_URL` into the bundle, so it points at `https://weekly-repos-api.onrender.com`. The API's `CORS_ORIGIN` is set to `https://weekly-repos-web.onrender.com`. If you add custom domains, update both values and rebuild the static site.
+The static build bakes `VITE_API_URL` into the bundle, so it points at `https://weekly-repos-api.onrender.com`. The site's custom domain is `weekly.dpdns.org`; the API's `CORS_ORIGIN` allows that origin and the Render subdomain. If you change the domain again, update `CORS_ORIGIN` in both `render.yaml` and the API service settings. `VITE_API_URL` only needs changing if the API moves.
 
 On any other host, serve the built `dist/` and route `/api/*` to the NestJS app behind a reverse proxy; set `VITE_API_URL` before the frontend build and `CORS_ORIGIN` on the API.
 
