@@ -13,8 +13,9 @@ export interface WeekList {
   weeks: string[];
 }
 
-// Locally the Vite proxy handles /api; a deployed static site calls the API service directly.
-const apiBase = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+// Locally the Vite proxy handles /api and strips it; production calls the API host directly.
+// The API itself serves /trending, so only the local proxy adds the /api prefix.
+const apiBase = (import.meta.env.VITE_API_URL ?? "/api").replace(/\/$/, "");
 
 async function fetchJson<T>(path: string): Promise<T> {
   const url = `${apiBase}${path}`;
@@ -28,7 +29,7 @@ async function fetchJson<T>(path: string): Promise<T> {
 export const weeksOptions = () =>
   queryOptions({
     queryKey: ["trending-weeks"],
-    queryFn: () => fetchJson<WeekList>("/api/trending/weeks"),
+    queryFn: () => fetchJson<WeekList>("/trending/weeks"),
     staleTime: 60_000,
     refetchOnWindowFocus: false,
   });
@@ -36,7 +37,7 @@ export const weeksOptions = () =>
 export const searchOptions = (query: string) =>
   queryOptions({
     queryKey: ["github-search", query],
-    queryFn: () => fetchJson<SearchResponse>(`/api/trending/search?q=${encodeURIComponent(query)}`),
+    queryFn: () => fetchJson<SearchResponse>(`/trending/search?q=${encodeURIComponent(query)}`),
     staleTime: 60_000,
     refetchOnWindowFocus: false,
   });
@@ -45,7 +46,7 @@ export const searchOptions = (query: string) =>
 export const trendingOptions = (week: string) =>
   queryOptions({
     queryKey: ["trending", week],
-    queryFn: () => fetchJson<TrendingResponse>(`/api/trending/${encodeURIComponent(week)}`),
+    queryFn: () => fetchJson<TrendingResponse>(`/trending/${encodeURIComponent(week)}`),
     staleTime: Number.POSITIVE_INFINITY,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
